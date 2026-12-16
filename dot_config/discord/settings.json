@@ -5,10 +5,10 @@
   "IS_MINIMIZED": false,
   "BACKGROUND_COLOR": "#121214",
   "WINDOW_BOUNDS": {
-    "x": 12,
-    "y": 64,
-    "width": 1896,
-    "height": 1004
+    "x": 16,
+    "y": 10,
+    "width": 1920,
+    "height": 1080
   },
   "offloadAdmControls": true,
   "enableHardwareAcceleration": true,
