@@ -95,7 +95,7 @@ local keys = {
 }
 
 for i = 1, 10 do
-    local n = i % 10
+	local n = i % 10
 	table.insert(keys, { key = tostring(n), mods = "CTRL", action = wezterm.action.ActivateTab(i - 1) })
 	table.insert(keys, { key = tostring(n), mods = "CTRL|ALT", action = wezterm.action.MoveTab(i - 1) })
 end
