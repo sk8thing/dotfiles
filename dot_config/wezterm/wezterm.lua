@@ -1,5 +1,6 @@
 local wezterm = require("wezterm")
 local sessions = wezterm.plugin.require("https://github.com/sravioli/harbor.wz")
+local ssh = wezterm.plugin.require("https://github.com/DavidRR-F/smart_ssh.wezterm")
 
 sessions.setup({
 	sources = {
@@ -12,6 +13,7 @@ sessions.setup({
 
 local config = wezterm.config_builder()
 sessions.apply_to_config(config)
+ssh.apply_to_config(config)
 
 config.enable_wayland = true
 config.max_fps = 144
@@ -79,6 +81,7 @@ local keys = {
 	{ key = "c", mods = "CTRL|SHIFT", action = wezterm.action.CopyTo("Clipboard") },
 	{ key = "v", mods = "CTRL|SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
 	{ key = "f", mods = "CTRL|SHIFT", action = sessions.action.pick() },
+	{ key = "s", mods = "CTRL|SHIFT", action = ssh.tab() },
 	{ key = "n", mods = "CTRL|SHIFT", action = wezterm.action.SwitchWorkspaceRelative(1) },
 	{ key = "p", mods = "CTRL|SHIFT", action = wezterm.action.SwitchWorkspaceRelative(-1) },
 	{ key = "t", mods = "CTRL|SHIFT", action = wezterm.action.SpawnTab("CurrentPaneDomain") },
