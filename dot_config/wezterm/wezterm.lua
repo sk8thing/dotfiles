@@ -1,7 +1,17 @@
 local wezterm = require("wezterm")
-local sessionizer = wezterm.plugin.require("https://github.com/MLFlexer/smart_workspace_switcher.wezterm")
-sessionizer.zoxide_path = "/usr/bin/zoxide"
+local sessions = wezterm.plugin.require("https://github.com/sravioli/harbor.wz")
+
+sessions.setup({
+	sources = {
+		zoxide = {
+			path = "/usr/bin/zoxide",
+		},
+	},
+	keybinds = nil,
+})
+
 local config = wezterm.config_builder()
+sessions.apply_to_config(config)
 
 config.enable_wayland = true
 config.max_fps = 144
@@ -68,8 +78,7 @@ config.disable_default_key_bindings = true
 local keys = {
 	{ key = "c", mods = "CTRL|SHIFT", action = wezterm.action.CopyTo("Clipboard") },
 	{ key = "v", mods = "CTRL|SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
-	{ key = "s", mods = "CTRL|SHIFT", action = sessionizer.switch_workspace() },
-	{ key = "f", mods = "CTRL|SHIFT", action = wezterm.action.ShowLauncherArgs({ flags = "FUZZY|WORKSPACES" }) },
+	{ key = "f", mods = "CTRL|SHIFT", action = sessions.action.pick() },
 	{ key = "n", mods = "CTRL|SHIFT", action = wezterm.action.SwitchWorkspaceRelative(1) },
 	{ key = "p", mods = "CTRL|SHIFT", action = wezterm.action.SwitchWorkspaceRelative(-1) },
 	{ key = "t", mods = "CTRL|SHIFT", action = wezterm.action.SpawnTab("CurrentPaneDomain") },
