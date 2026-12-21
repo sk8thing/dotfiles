@@ -105,6 +105,28 @@ for key, direction in pairs(direction_keys) do
 	table.insert(keys, { key = key, mods = "CTRL|SHIFT", action = wezterm.action.ActivatePaneDirection(direction) })
 end
 
+local function repaint_all_panes(window)
+	for _, tab in ipairs(window:mux_window():tabs()) do
+		for _, pane_info in ipairs(tab:panes_with_info()) do
+			pane_info.pane:send_text("\x0c")
+		end
+	end
+end
+
+local resize_directions = { h = "Left", j = "Down", k = "Up", l = "Right" }
+for key, direction in pairs(resize_directions) do
+	table.insert(keys, {
+		key = key,
+		mods = "CTRL|SHIFT|ALT",
+		action = wezterm.action.Multiple({
+			wezterm.action.AdjustPaneSize({ direction, 5 }),
+			wezterm.action_callback(repaint_all_panes),
+		}),
+	})
+end
+
+table.insert(keys, { key = "z", mods = "CTRL|SHIFT|ALT", action = wezterm.action.TogglePaneZoomState })
+
 config.keys = keys
 
 return config
